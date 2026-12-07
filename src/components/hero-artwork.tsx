@@ -233,26 +233,26 @@ function CoverTitle({
 }
 
 function StreamsCard() {
-  const bars = [14, 19, 24, 30, 36, 44];
+  const bars = [24, 39, 19, 44, 30, 24];
 
   return (
     <aside
       style={{ left: 549, top: 22, width: 206, zIndex: 40 }}
       className="group/streams absolute cursor-pointer rounded-2xl border border-white/12 bg-[#0c1a36]/80 p-4 shadow-[0_18px_44px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-[scale,translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:scale-[1.05] hover:border-white/25 hover:shadow-[0_28px_64px_rgba(0,0,0,0.5),0_0_40px_rgba(59,130,246,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100"
     >
-      <span className="block text-sm text-white/80">Streams</span>
+      <span className="block text-sm text-white/80">Release tools</span>
 
       <div className="mt-1 flex items-end justify-between">
         <div>
-          <strong className="block text-3xl font-semibold tracking-tight text-white">
-            2.4M
+          <strong className="block text-xl font-semibold tracking-tight text-white">
+            Reports
           </strong>
-          <span className="mt-1 block text-xs font-semibold text-emerald-400 transition-colors duration-300 group-hover/streams:text-emerald-300">
-            ↑ +312%
+          <span className="mt-1 block text-xs font-semibold text-blue-300">
+            Sales & royalties
           </span>
         </div>
 
-        <div className="flex h-11 items-end gap-1">
+        <div aria-hidden="true" className="flex h-11 items-end gap-1">
           {bars.map((h, i) => (
             <span
               key={i}
