@@ -25,7 +25,7 @@ export const pricingPlans: PricingPlan[] = [
       "Release management dashboard",
       "Streams and earnings reports",
     ],
-    cta: { label: "View details", href: "/pricing" },
+    cta: { label: "Learn how it works", href: "/#how-it-works-heading" },
   },
   {
     id: "artist-pro",
@@ -34,7 +34,7 @@ export const pricingPlans: PricingPlan[] = [
     tagline: "For artists who release regularly.",
     price: "Coming soon",
     features: ["Everything in Artist", "More detailed reporting"],
-    cta: { label: "View details", href: "/pricing" },
+    cta: { label: "Learn how it works", href: "/#how-it-works-heading" },
     highlighted: true,
   },
   {
@@ -45,7 +45,7 @@ export const pricingPlans: PricingPlan[] = [
     price: "Custom",
     priceNote: "Tailored to your catalog",
     features: ["Multiple artists in one account", "Catalog management"],
-    cta: { label: "Contact us", href: "/contact" },
+    cta: { label: "Learn how it works", href: "/#how-it-works-heading" },
     theme: "dark",
   },
 ];
