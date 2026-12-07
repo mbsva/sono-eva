@@ -42,3 +42,7 @@ Copy `.env.example` to `.env.local` and set the three public portal URLs. Login 
 ## Public contact and legal links
 
 Set `NEXT_PUBLIC_CONTACT_EMAIL` to the verified EVA business email. If unset, the contact section only links existing users to the portal. Approved legal documents and real social URLs must be added before public launch.
+
+## Pre-launch checklist
+
+Run `npm ci`, `npm run lint`, `npm run build` and `npm run start`. Check navigation, keyboard access, FAQ, artwork and mobile widths 375/768/1024/1440px. Confirm the login and registration flow with SonoSuite, actual pricing, public business email and approved legal documents before launch. The public website uses homepage anchors; no custom authentication or dashboard is needed.
