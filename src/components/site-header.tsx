@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { clientPortal } from "@/lib/client-portal";
 import { useEffect, useState } from "react";
 
 const navigation = [
-  { label: "Distribution", href: "/distribution" },
-  { label: "For Artists", href: "/artists" },
-  { label: "For Labels", href: "/labels" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Distribution", href: "/#features-heading" },
+  { label: "For Artists", href: "/#for-artists" },
+  { label: "For Labels", href: "/#for-labels" },
+  { label: "Pricing", href: "/#pricing-heading" },
 ];
 
 const navLinkClass =
@@ -62,13 +61,13 @@ export function SiteHeader() {
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <Link
-            href="/login"
+            href={clientPortal.login}
             className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-eva)] border border-white/15 bg-white/[0.03] px-5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/35 hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-eva-navy-950"
           >
             Log in
           </Link>
           <Link
-            href="/distribution"
+            href={clientPortal.signup}
             className="button button-primary min-h-11 whitespace-nowrap text-sm"
           >
             Start Distributing
@@ -114,14 +113,14 @@ export function SiteHeader() {
 
             <div className="mt-5 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
               <Link
-                href="/login"
+                href={clientPortal.login}
                 className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-eva)] border border-white/20 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400"
                 onClick={closeMenu}
               >
                 Log in
               </Link>
               <Link
-                href="/distribution"
+                href={clientPortal.signup}
                 className="button button-primary text-sm"
                 onClick={closeMenu}
               >
