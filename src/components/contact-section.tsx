@@ -1,7 +1,7 @@
 import { clientPortal } from "@/lib/client-portal";
 
 export function ContactSection() {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'info@evamusicgroup.com';
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 bg-[#f6f8fc] px-5 pb-12 sm:px-8 lg:px-10">
