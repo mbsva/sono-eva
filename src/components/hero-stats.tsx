@@ -1,7 +1,7 @@
 const stats = [
-  { value: "100+", label: "Digital platforms" },
-  { value: "Fair", label: "Royalty rates" },
-  { value: "Global", label: "Reach, local support" },
+  { value: "Global", label: "Distribution" },
+  { value: "Royalties", label: "Reporting" },
+  { value: "Release", label: "Management" },
 ];
 
 export function HeroStats() {
