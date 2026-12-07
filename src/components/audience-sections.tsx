@@ -1,3 +1,4 @@
+import { clientPortal } from "@/lib/client-portal";
 import { AudienceCard } from "./audience-card";
 
 export function AudienceSections() {
@@ -9,7 +10,7 @@ export function AudienceSections() {
           eyebrow="For artists"
           headline={["Independent music.", "Global opportunities."]}
           description="Keep control of your music. We handle the distribution, so you can focus on making more of it."
-          cta={{ label: "For Artists", href: "/for-artists" }}
+          cta={{ label: "Start Distributing", href: clientPortal.signup }}
           image="/artwork/eva-for-artists.png"
           variant="primary"
         />
@@ -19,7 +20,7 @@ export function AudienceSections() {
           eyebrow="For labels"
           headline={["Built for labels", "of tomorrow."]}
           description="Release music for your whole roster and keep your catalog organized in one place."
-          cta={{ label: "For Labels", href: "/for-labels" }}
+          cta={{ label: "Explore Plans", href: "/#pricing-heading" }}
           image="/artwork/eva-for-labels.png"
           variant="secondary"
         />
