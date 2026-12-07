@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { clientPortal } from "@/lib/client-portal";
 
 export function CtaBanner() {
   return (
@@ -38,7 +39,7 @@ export function CtaBanner() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/distribution"
+                href={clientPortal.signup}
                 className="button button-primary w-full text-sm sm:w-auto"
               >
                 Start Distributing
@@ -46,7 +47,7 @@ export function CtaBanner() {
               </Link>
 
               <Link
-                href="/pricing"
+                href="/#pricing-heading"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-eva)] border border-white/30 bg-white/[0.03] px-5 py-3 text-sm font-bold leading-none text-white backdrop-blur-md transition-colors hover:border-white/55 hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060d1d] sm:w-auto"
               >
                 Explore Our Plans

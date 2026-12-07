@@ -1,47 +1,22 @@
 import Link from "next/link";
 
 const columns = [
-  {
-    title: "Distribution",
-    links: [
-      { label: "For Artists", href: "/artists" },
-      { label: "For Labels", href: "/labels" },
-      { label: "Pricing", href: "/pricing" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-      { label: "FAQ", href: "/faq" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "/terms" },
-      { label: "Anti-Fraud Policy", href: "/anti-fraud" },
-    ],
-  },
-];
-
-// Replace "#" with EVA's real profile URLs.
-const socials = [
-  { label: "Instagram", href: "#" },
-  { label: "TikTok", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "X", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  { title: "Distribution", links: [
+    { label: "For Artists", href: "/#for-artists" },
+    { label: "For Labels", href: "/#for-labels" },
+    { label: "Pricing", href: "/#pricing-heading" },
+  ] },
+  { title: "Information", links: [
+    { label: "How it works", href: "/#how-it-works-heading" },
+    { label: "Contact", href: "/#contact" },
+    { label: "FAQ", href: "/#faq" },
+  ] },
 ];
 
 const linkClass =
   "rounded-sm text-sm text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#040914]";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="relative isolate overflow-hidden bg-[#040914] text-white">
       <div
@@ -54,7 +29,7 @@ export function SiteFooter() {
       />
 
       <div className="mx-auto w-full max-w-[90rem] px-5 pt-12 sm:px-8 sm:pt-14 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:gap-8">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,2fr)] lg:gap-8">
           <div className="max-w-sm">
             <Link
               href="/"
@@ -73,27 +48,10 @@ export function SiteFooter() {
               the world.
             </p>
 
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/75 transition-colors hover:border-blue-400/60 hover:bg-blue-500/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400"
-                  >
-                    {social.label}
-                    <span aria-hidden="true" className="text-white/40">
-                      ↗
-                    </span>
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-3 lg:gap-8">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-2 lg:gap-8">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title}>
                 <h2 className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-blue-300/80">
@@ -114,16 +72,16 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} EVA Music Group. All rights reserved.</p>
+          <p>© EVA Music Group. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <p className="italic text-white/60">Same Music. A Bigger Tomorrow.</p>
-            <a
-              href="#"
+            <Link
+              href="/#hero-heading"
               className="inline-flex items-center gap-1 rounded-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400"
             >
               Back to top
               <span aria-hidden="true">↑</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
