@@ -38,3 +38,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## EVA client portal
 
 Copy `.env.example` to `.env.local` and set the three public portal URLs. Login and signup currently use https://app.evamusicgroup.com/. These URLs are public configuration, not credentials. The marketing site redirects to the existing SonoSuite portal; it does not implement local authentication or SSO. Confirm the registration destination before launch.
+
+## Public contact and legal links
+
+Set `NEXT_PUBLIC_CONTACT_EMAIL` to the verified EVA business email. If unset, the contact section only links existing users to the portal. Approved legal documents and real social URLs must be added before public launch.
