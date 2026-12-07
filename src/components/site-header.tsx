@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { clientPortal } from "@/lib/client-portal";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   { label: "Distribution", href: "/#features-heading" },
@@ -18,15 +18,25 @@ const navLinkClass =
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
+        if (document.getElementById("mobile-navigation")) menuButton.current?.focus();
       }
     }
 
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsMenuOpen(false);
+    };
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
   }, []);
 
   function closeMenu() {
@@ -77,6 +87,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={menuButton}
           type="button"
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-eva)] border border-white/15 text-white transition-colors hover:border-white/30 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-eva-navy-950 xl:hidden"
           aria-controls="mobile-navigation"
