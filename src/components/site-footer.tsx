@@ -17,8 +17,6 @@ const linkClass =
   "rounded-sm text-sm text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#040914]";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="relative isolate overflow-hidden bg-[#040914] text-white">
       <div
@@ -74,16 +72,16 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} EVA Music Group. All rights reserved.</p>
+          <p>© EVA Music Group. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <p className="italic text-white/60">Same Music. A Bigger Tomorrow.</p>
-            <a
+            <Link
               href="/#hero-heading"
               className="inline-flex items-center gap-1 rounded-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400"
             >
               Back to top
               <span aria-hidden="true">↑</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

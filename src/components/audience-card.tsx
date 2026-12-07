@@ -26,7 +26,7 @@ export function AudienceCard({
     <section
       id={id}
       aria-labelledby={headingId}
-      className="group relative isolate flex min-h-[34rem] overflow-hidden rounded-3xl border border-white/10 bg-[#081022] text-white shadow-[0_24px_60px_rgba(6,13,29,0.25)] sm:min-h-[19rem] lg:min-h-[20rem]"
+      className="group relative isolate flex min-h-[34rem] overflow-hidden rounded-3xl border border-white/10 bg-[#081022] text-white shadow-[0_24px_60px_rgba(6,13,29,0.25)] sm:min-h-[19rem] xl:min-h-[20rem]"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
