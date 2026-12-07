@@ -6,9 +6,10 @@ import { useEffect, useState } from "react";
 
 const navigation = [
   { label: "Distribution", href: "/#features-heading" },
-  { label: "For Artists", href: "/#for-artists" },
-  { label: "For Labels", href: "/#for-labels" },
+  { label: "How it works", href: "/#how-it-works-heading" },
   { label: "Pricing", href: "/#pricing-heading" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const navLinkClass =
