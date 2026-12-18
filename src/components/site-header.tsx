@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { clientPortal } from "@/lib/client-portal";
+import { useEffect, useRef, useState } from "react";
 
 const navigation = [
-  { label: "Distribution", href: "/distribution" },
-  { label: "For Artists", href: "/artists" },
-  { label: "For Labels", href: "/labels" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Distribution", href: "/#features-heading" },
+  { label: "How it works", href: "/#how-it-works-heading" },
+  { label: "Pricing", href: "/#pricing-heading" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const navLinkClass =
@@ -18,15 +18,25 @@ const navLinkClass =
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
+        if (document.getElementById("mobile-navigation")) menuButton.current?.focus();
       }
     }
 
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsMenuOpen(false);
+    };
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
   }, []);
 
   function closeMenu() {
@@ -62,13 +72,13 @@ export function SiteHeader() {
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <Link
-            href="/login"
+            href={clientPortal.login}
             className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-eva)] border border-white/15 bg-white/[0.03] px-5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/35 hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-eva-navy-950"
           >
             Log in
           </Link>
           <Link
-            href="/distribution"
+            href={clientPortal.signup}
             className="button button-primary min-h-11 whitespace-nowrap text-sm"
           >
             Start Distributing
@@ -77,6 +87,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={menuButton}
           type="button"
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-eva)] border border-white/15 text-white transition-colors hover:border-white/30 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-eva-navy-950 xl:hidden"
           aria-controls="mobile-navigation"
@@ -114,14 +125,14 @@ export function SiteHeader() {
 
             <div className="mt-5 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
               <Link
-                href="/login"
+                href={clientPortal.login}
                 className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-eva)] border border-white/20 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400"
                 onClick={closeMenu}
               >
                 Log in
               </Link>
               <Link
-                href="/distribution"
+                href={clientPortal.signup}
                 className="button button-primary text-sm"
                 onClick={closeMenu}
               >

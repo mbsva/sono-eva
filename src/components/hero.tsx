@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { clientPortal } from "@/lib/client-portal";
 import "@fontsource-variable/inter-tight";
 import { HeroArtwork } from "./hero-artwork";
 import { HeroStats } from "./hero-stats";
@@ -46,7 +47,7 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
-              href="/distribution"
+              href={clientPortal.signup}
               className="button button-primary w-full text-sm sm:w-auto"
             >
               Start Distributing
@@ -54,7 +55,7 @@ export function Hero() {
             </Link>
 
             <Link
-              href="/distribution"
+              href="/#features-heading"
               className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[var(--radius-eva)] border border-white/25 px-5 py-3 text-sm font-bold leading-none text-white transition-colors hover:border-white/50 hover:bg-white/7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eva-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-eva-navy-950 sm:w-auto"
             >
               Explore Distribution

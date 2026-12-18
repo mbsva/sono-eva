@@ -26,10 +26,10 @@ export function PricingPreview() {
           </p>
 
           <Link
-            href="/pricing"
+            href="/#how-it-works-heading"
             className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-md text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:mt-auto"
           >
-            View full pricing
+            How it works
             <span aria-hidden="true">→</span>
           </Link>
         </div>
